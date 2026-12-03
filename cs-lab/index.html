@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>MIKA AI Solution Lab v2.2｜未來科技智慧客服</title>
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --card: #fcfaf5;
+      --subtle: #ebe6dc;
+      --line: #dcd6ca;
+      --ink: #262621;
+      --body: #302c26;
+      --muted: #756e64;
+      --accent: #8c3828;
+      --pine: #2f4f42;
+      --gold: #b88a44;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 15px/1.7 system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+    }
+    body:has(.mini-guide) { padding-bottom: 112px; }
+    header {
+      background: var(--ink);
+      color: white;
+      padding: 22px 5%;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-banner {
+      position: relative;
+      min-height: 250px;
+      background: #1b1b17;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero-banner-img, .hero-banner-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      filter: contrast(1.06) saturate(0.95);
+    }
+    .hero-banner-video { z-index: 0; }
+    .hero-banner-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(22, 22, 18, .92) 0%, rgba(22, 22, 18, .70) 46%, rgba(22, 22, 18, .18) 100%);
+    }
+    .hero-banner-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1150px;
+      margin: auto;
+      padding: 32px 24px;
+      color: #fcfaf5;
+    }
+    .hero-vid-toggle {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      z-index: 3;
+      border: 1px solid rgba(252, 250, 245, .38);
+      background: rgba(22, 22, 18, .68);
+      color: #fcfaf5;
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-vid-toggle:hover { background: rgba(140, 56, 40, .88); border-color: #fcfaf5; }
+    .hero-credit {
+      margin-top: 10px;
+      font-size: 11px;
+      color: rgba(222, 216, 205, .82);
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      color: #e8c4b8;
+      border: 1px solid rgba(232, 196, 184, .38);
+      background: rgba(140, 56, 40, .28);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .hero-banner-inner h2 {
+      font-family: Georgia, "Noto Serif TC", serif;
+      font-size: clamp(22px, 3vw, 30px);
+      margin: 0 0 8px;
+      color: #ffffff;
+    }
+    .hero-banner-inner p {
+      margin: 0 0 16px;
+      max-width: 54ch;
+      color: #ded8cd;
+      font-size: 14.5px;
+    }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero-btn-primary:hover { background: #712b1e; border-color: #712b1e; }
+    .hero-btn-ghost {
+      background: rgba(252, 250, 245, .12);
+      border-color: rgba(252, 250, 245, .45);
+      color: #fcfaf5;
+      backdrop-filter: blur(6px);
+    }
+    .hero-btn-ghost:hover { background: rgba(252, 250, 245, .24); border-color: #fcfaf5; }
+    main { max-width: 1150px; margin: auto; padding: 24px; }
+    h1, h2, h3 { margin: 0 0 12px; }
+    h1 { font-family: Georgia, "Noto Serif TC", serif; font-size: 30px; }
+    small, .muted { color: var(--muted); }
+    header small { color: #ccc; }
+    section, article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--body);
+      border-radius: 4px;
+      padding: 9px 13px;
+      font: inherit;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    button:hover, button.active { background: var(--accent); color: white; border-color: var(--accent); }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cfc7b9;
+      background: white;
+      border-radius: 4px;
+      font: inherit;
+      margin: 5px 0 10px;
+    }
+    label { font-weight: bold; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .stats div { padding: 14px; border: 1px solid #ddd; background: #fff; border-radius: 5px; }
+    .stats strong { display: block; font-size: 25px; color: var(--accent); }
+    .panel[hidden] { display: none; }
+    .trace {
+      padding: 10px;
+      border-left: 3px solid var(--pine);
+      background: #edf0e9;
+      margin: 7px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    td, th { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+    .scroll { overflow: auto; max-height: 420px; }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      background: #e9e2d5;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    a { color: var(--accent); }
+    .warn {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #f2e6df;
+      border-radius: 0 4px 4px 0;
+    }
+    #chat .grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+    #examples { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 14px 0 18px; }
+    #examples button { margin: 0 !important; text-align: left; font-size: 13px; min-height: 52px; }
+    .tracehead { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 15px; }
+    .tracehead h3 { margin-bottom: 2px; }
+    #trace { max-height: 320px; overflow: auto; }
+
+    /* Phone Simulator */
+    .phone-section { background: #eae5da; text-align: center; }
+    .phone-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .phone-label button { font-size: 12px; padding: 5px 9px; letter-spacing: 0; }
+    .phone {
+      position: relative;
+      max-width: 355px;
+      margin: auto;
+      border: 8px solid #242623;
+      border-radius: 39px;
+      background: #f4f7f4;
+      box-shadow: 0 16px 35px #2d30252b;
+      overflow: hidden;
+      text-align: left;
+    }
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 20px 7px;
+      font-size: 11px;
+      color: #222;
+    }
+    .phone-notch {
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      transform: translateX(-50%);
+      width: 85px;
+      height: 20px;
+      background: #242623;
+      border-radius: 20px;
+    }
+    .phone-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--pine);
+      color: white;
+    }
+    .phone-header small { display: block; color: #c4e7d4; font-size: 11px; }
+    .robot {
+      border-radius: 50%;
+      background: #142c28;
+      color: #a1f9df;
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      border: 2px solid rgba(196, 231, 212, .5);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .robot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-chat {
+      height: 385px;
+      overflow: auto;
+      padding: 15px 12px;
+      background: #e3ebe4;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      overscroll-behavior: contain;
+    }
+    .message { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .message.user { align-items: flex-end; }
+    .message small { font-size: 10px; color: #657469; }
+    .bubble {
+      max-width: 92%;
+      padding: 10px 12px;
+      line-height: 1.6;
+      font-size: 13px;
+      border-radius: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .bubble.bot { background: white; color: #28352e; border-bottom-left-radius: 3px; align-self: flex-start; }
+    .bubble.user { background: var(--pine); color: white; border-bottom-right-radius: 3px; }
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: #657469;
+    }
+    .bubble-speak {
+      border: 1px solid #c5d5c8;
+      background: #f5faf6;
+      color: var(--pine);
+      border-radius: 10px;
+      padding: 1px 7px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .bubble-speak:hover, .bubble-speak.speaking {
+      background: var(--pine);
+      color: white;
+      border-color: var(--pine);
+    }
+    .phone-compose {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      background: #fff;
+    }
+    .phone-compose input { margin: 0; font-size: 13px; border-radius: 22px; min-width: 0; }
+    .phone-compose button {
+      border: 0;
+      border-radius: 50%;
+      background: var(--pine);
+      color: white;
+      padding: 8px 12px;
+    }
+    .homebar { width: 95px; height: 4px; border-radius: 3px; background: #222; margin: 6px auto 9px; }
+    .phone-note { display: block; margin-top: 13px; font-size: 11px; }
+
+    /* Product Showcase Strip & Rich Cards */
+    .showcase-wrap { padding: 14px 18px; margin-bottom: 16px; }
+    .showcase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .showcase-head h2 { margin: 0; font-size: 17px; }
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .show-card {
+      text-align: left;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .show-card:hover {
+      background: #fff;
+      color: var(--body);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(38, 38, 33, .1);
+    }
+    .show-thumb { position: relative; aspect-ratio: 16 / 9; background: #e8e2d7; overflow: hidden; }
+    .show-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .show-kind {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 9px;
+      background: rgba(38, 38, 33, .82);
+      color: #fcfaf5;
+    }
+    .show-kind.fic { background: rgba(140, 56, 40, .9); }
+    .show-body { padding: 8px 10px; }
+    .show-body strong { display: block; font-size: 13px; color: var(--ink); line-height: 1.3; }
+    .show-body small { font-size: 11px; color: var(--muted); }
+
+    .chat-cards { display: grid; gap: 6px; margin-top: 8px; }
+    .chat-card {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 6px;
+      background: #f5f2eb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .chat-card img {
+      width: 84px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+    .chat-card-info strong { display: block; font-size: 12px; color: var(--ink); line-height: 1.3; }
+    .chat-card-info span { display: block; font-size: 10.5px; color: var(--muted); }
+
+    .prod-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-media { position: relative; aspect-ratio: 16 / 9; background: #e8e2d7; overflow: hidden; }
+    .prod-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-media .pill {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: rgba(38, 38, 33, .84);
+      color: #fcfaf5;
+    }
+    .prod-content { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .prod-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+    .prod-ask { padding: 6px 11px; font-size: 12.5px; }
+
+    /* Floating Avatar Voice Widget (PitchCraft v4.3 style) */
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(140, 56, 40, .38); }
+      70% { box-shadow: 0 0 0 9px rgba(140, 56, 40, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(140, 56, 40, 0); }
+    }
+    .mini-guide {
+      position: fixed;
+      z-index: 25;
+      bottom: 14px;
+      right: 14px;
+      max-width: calc(100vw - 28px);
+      transition: opacity .25s, transform .25s;
+    }
+    .mini-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(252, 250, 245, .96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(34, 32, 29, .18);
+    }
+    .mini-avatar-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .guide-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .guide-avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--card);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: Georgia, serif;
+    }
+    .mini-guide.speaking .mini-avatar-wrap {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      animation: pulseRing 1.6s infinite;
+    }
+    .mini-bar-body { min-width: 0; }
+    .mini-bar-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .mini-guide.speaking .mini-dot {
+      background: var(--pine);
+      box-shadow: 0 0 0 4px rgba(47, 79, 66, .28);
+    }
+    .mini-min-btn {
+      margin-left: auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 3px;
+      padding: 0 6px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .mini-guide.collapsed .mini-bar-btns { display: none; }
+    .mini-guide.collapsed .mini-bar-top { margin-bottom: 0; }
+    .mini-bar-btns { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .play-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: white;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .play-btn:hover { background: #712b1e; border-color: #712b1e; }
+    .mini-ch-inline {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--body);
+      border-radius: 3px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mini-ch-inline.active { background: var(--ink); border-color: var(--ink); color: var(--card); }
+    .mini-toggle-script {
+      border: 1px solid var(--line);
+      background: var(--subtle);
+      color: var(--ink);
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mini-auto-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 3px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mini-auto-btn.on {
+      border-color: var(--pine);
+      background: #e6efe9;
+      color: var(--pine);
+    }
+    .mini-pop {
+      width: min(350px, calc(100vw - 28px));
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 13px;
+      box-shadow: 0 16px 38px rgba(34, 32, 29, .22);
+      margin-bottom: 8px;
+    }
+    .mini-pop.hidden { display: none; }
+    .mini-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: Georgia, "Noto Serif TC", serif;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .mini-close {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 3px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 12px;
+    }
+    .mini-chs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .mini-ch {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 3px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--body);
+    }
+    .mini-ch.active { background: var(--ink); border-color: var(--ink); color: var(--card); }
+    .mini-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--body);
+      max-height: 130px;
+      overflow: auto;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+    }
+    .mini-voice-badge {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 11px;
+      color: var(--pine);
+      background: #e6efe9;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .grid, .stats { grid-template-columns: 1fr 1fr; }
+      .grid, #chat .grid { grid-template-columns: 1fr; }
+      .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phone-section { padding: 12px; }
+      .phone-chat { height: 340px; }
+      #examples { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .mini-avatar-wrap { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <small>MIKA DESIGN &amp; EC / PORTFOLIO DEMO</small>
+    <h1>AI Solution Lab｜未來科技智慧客服</h1>
+    <small>Hybrid Agent Sandbox · Charon 台灣腔語音導覽＋客服播報 · 非 Tesla 官方</small>
+  </header>
+
+  <section class="hero-banner" aria-label="未來電動車智慧展廳橫幅">
+    <img class="hero-banner-img" src="assets/hero-showroom.jpg" alt="Tesla 旗艦展廳展示現場">
+    <video
+      class="hero-banner-video"
+      id="heroVideo"
+      src="https://digitalassets.tesla.com/tesla-contents/video/upload/f_auto,q_auto/Homepage-FSD-Card-Desktop.mp4"
+      poster="assets/hero-showroom.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      onerror="this.remove()"
+    ></video>
+    <div class="hero-banner-scrim"></div>
+    <div class="hero-banner-inner">
+      <span class="hero-kicker">TESLA SHOWROOM SANDBOX · HYBRID AI AGENT</span>
+      <h2>智慧展廳導購 × 高風險交易防護</h2>
+      <p>整合車款知識庫、百筆模擬訂單驗證與 Charon 台灣腔語音導覽，展示企業導入 AI 客服的分流與人工審核護欄。</p>
+      <div class="hero-actions">
+        <button type="button" class="hero-btn-primary" id="heroVoiceBtn">▶ 聽 Charon 架構導覽</button>
+        <button type="button" class="hero-btn-ghost" id="heroStartBtn">立即體驗客服對話 ↓</button>
+      </div>
+      <div class="hero-credit">背景影片引用自 Tesla 官網公開展示素材（含離線展廳底圖備援），僅供非商業技術作品集展示</div>
+    </div>
+    <button type="button" class="hero-vid-toggle" id="heroVidToggle">⏸ 暫停背景影片</button>
+  </section>
+
+  <main>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0">
+      <small>累計已處理含轉人工案件；待人工審核僅計未結案。</small>
+      <button id="resetStats" type="button">重設展示資料</button>
+    </div>
+    <p class="warn">本版採用本地規則路由與模擬資料（語音導覽與全系列客服回覆皆採用預錄 Gemini Charon 台灣腔音檔，穩定支援所有瀏覽器）。所有價格、訂單、政策皆為虛構。</p>
+
+    <nav>
+      <button data-tab="chat" class="active">01 客服體驗</button>
+      <button data-tab="products">02 商品知識庫</button>
+      <button data-tab="orders">03 訂單資料庫</button>
+      <button data-tab="review">04 人工審核</button>
+    </nav>
+
+    <div id="chat" class="panel">
+      <section class="showcase-wrap">
+        <div class="showcase-head">
+          <h2>展廳車款與產品線</h2>
+          <small>點擊任一商品卡片，立即向智慧客服發問並顯示實車／概念圖卡</small>
+        </div>
+        <div id="showcase" class="showcase"></div>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>智慧客服</h2>
+          <small>點選預設問題，立即在右側手機收到回覆並同步由語音播報。</small>
+          <div id="examples"></div>
+          <label for="q">客戶問題</label>
+          <input id="q" placeholder="例如 Model Y 和 Model 3 有什麼差別？">
+          <label for="oid">測試訂單編號（選填）</label>
+          <input id="oid" value="DEMO-0001">
+          <label for="pin">測試驗證碼（選填）</label>
+          <input id="pin" value="1001">
+          <button id="send" type="button">送出自訂問題</button>
+          <div class="tracehead">
+            <h3>Agent 執行紀錄</h3>
+            <small>規則判斷與資料來源，非模型思考過程。</small>
+          </div>
+          <div id="trace"><small>點選上方問題即可查看流程。</small></div>
+        </section>
+
+        <section class="phone-section">
+          <div class="phone-label">
+            <span>LIVE CUSTOMER EXPERIENCE</span>
+            <button id="clearChat" type="button">清除對話</button>
+          </div>
+          <div class="phone">
+            <div class="phone-status"><b>9:41</b><span>●●● ▰</span></div>
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <div class="robot">
+                <img src="assets/avatar.jpg" alt="MIKA 頭像" onerror="this.remove();this.parentNode.textContent='M'">
+              </div>
+              <div>
+                <strong>MIKA 智慧客服</strong>
+                <small>● 線上 · 模擬服務（Charon 語音）</small>
+              </div>
+            </div>
+            <div id="answer" class="phone-chat" role="log" aria-live="polite"></div>
+            <form id="phoneForm" class="phone-compose">
+              <input id="phoneInput" aria-label="手機訊息" placeholder="輸入訊息…" autocomplete="off">
+              <button type="submit" aria-label="送出訊息">➤</button>
+            </form>
+            <div class="homebar"></div>
+          </div>
+          <small class="phone-note">前台客服模擬 · 不會傳送真實訂單或個資</small>
+        </section>
+      </div>
+    </div>
+
+    <section id="products" class="panel" hidden>
+      <h2>商品知識庫</h2>
+      <div id="plist" class="grid"></div>
+    </section>
+
+    <section id="orders" class="panel" hidden>
+      <h2>100 筆模擬訂單</h2>
+      <input id="filter" placeholder="搜尋編號、商品或狀態">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>訂單</th><th>測試客戶</th><th>商品</th><th>狀態</th><th>驗證碼</th></tr></thead>
+          <tbody id="olist"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="review" class="panel" hidden>
+      <h2>人工審核佇列</h2>
+      <p>退款、賠償、事故及無法確認的問題進入此處。審核只改變模擬案件狀態。</p>
+      <div id="queue"></div>
+    </section>
+  </main>
+
+  <!-- Floating Avatar Voice Widget -->
+  <aside class="mini-guide" id="miniGuide" aria-label="右下角頭像語音導覽與客服播報">
+    <div class="mini-pop hidden" id="miniPop">
+      <div class="mini-pop-head">
+        <strong>語音導覽與客服逐字稿</strong>
+        <button type="button" class="mini-close" id="miniClose" aria-label="收合">✕</button>
+      </div>
+      <div class="mini-chs">
+        <button type="button" class="mini-ch active" data-ch="0">① 架構介紹</button>
+        <button type="button" class="mini-ch" data-ch="1">② 測試指南</button>
+        <button type="button" class="mini-ch" data-ch="2">③ 最新回覆</button>
+      </div>
+      <p class="mini-text" id="miniTranscript"></p>
+      <span class="mini-voice-badge" id="miniVoiceBadge">聲線：Gemini Charon（台灣國語）</span>
+    </div>
+
+    <div class="mini-bar" id="miniBar">
+      <div class="mini-avatar-wrap">
+        <img class="guide-avatar-img" src="assets/avatar.jpg" alt="Mika 頭像" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'guide-avatar-fallback',textContent:'M'}))">
+      </div>
+      <div class="mini-bar-body">
+        <div class="mini-bar-top">
+          <span class="mini-dot"></span>
+          <span id="miniLabel">MIKA 客服顧問 · ① 架構介紹</span>
+          <button type="button" class="mini-min-btn" id="miniMinBtn" title="縮小/展開導覽條">▾</button>
+        </div>
+        <div class="mini-bar-btns">
+          <button type="button" class="play-btn" id="miniPlayBtn">▶ 播放語音</button>
+          <button type="button" class="mini-auto-btn on" id="autoVoiceBtn" title="點選提問時自動朗讀回覆">🔊 自動朗讀</button>
+          <button type="button" class="mini-ch-inline active" data-ch="0" title="系統架構介紹">①</button>
+          <button type="button" class="mini-ch-inline" data-ch="1" title="測試情境指南">②</button>
+          <button type="button" class="mini-ch-inline" data-ch="2" title="最新客服回覆">③</button>
+          <button type="button" class="mini-toggle-script" id="miniToggle" aria-expanded="false">講稿</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const P = [
+      {"id": "M3", "name": "Tesla Model 3", "kind": "真實車款", "desc": "運動型純電轎車；駕駛輔助不等於無人駕駛。", "source": "https://www.tesla.com/zh_tw/model3", "price": 1500000, "img": "assets/m3.jpg", "ask": "請介紹 Model 3"},
+      {"id": "MY", "name": "Tesla Model Y", "kind": "真實車款", "desc": "純電中型 SUV，適合家庭與日常交通。", "source": "https://www.tesla.com/zh_tw/modely", "price": 1800000, "img": "assets/my.jpg", "ask": "Model 3 和 Model Y 有什麼差別？"},
+      {"id": "CC", "name": "Tesla Cybercab", "kind": "真實產品計畫", "desc": "為 Robotaxi 設計的自動駕駛車輛；本展示不代表台灣可購買或使用。", "source": "https://www.tesla.com/support/robotaxi/cybercab", "price": 900000, "img": "assets/cc.jpg", "ask": "請介紹 Cybercab 自動駕駛車"},
+      {"id": "OP", "name": "Tesla Optimus", "kind": "真實產品計畫", "desc": "人形機器人計畫；本展示不代表已開放一般零售。", "source": "https://www.tesla.com/zh_tw/we-robot", "price": 800000, "img": "assets/op.jpg", "ask": "Optimus 可以買了嗎？"},
+      {"id": "SX", "name": "SkyDrive X1", "kind": "完全虛構概念商品", "desc": "虛構電動飛天車，無實際銷售或飛行許可。", "source": "", "price": 3500000, "img": "assets/sx.jpg", "ask": "飛天車可以上路嗎？"}
+    ];
+
+    const O = [
+      {"id": "DEMO-0001", "customer": "測試客戶001", "pin": "1001", "product": "Tesla Model 3", "status": "預約登記", "amount": 1500000, "date": "2026-11-01"},
+      {"id": "DEMO-0002", "customer": "測試客戶002", "pin": "1002", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-02"},
+      {"id": "DEMO-0003", "customer": "測試客戶003", "pin": "1003", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-03"},
+      {"id": "DEMO-0004", "customer": "測試客戶004", "pin": "1004", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-04"},
+      {"id": "DEMO-0005", "customer": "測試客戶005", "pin": "1005", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-05"},
+      {"id": "DEMO-0006", "customer": "測試客戶006", "pin": "1006", "product": "Tesla Model 3", "status": "待確認", "amount": 1500000, "date": "2026-11-06"},
+      {"id": "DEMO-0007", "customer": "測試客戶007", "pin": "1007", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-07"},
+      {"id": "DEMO-0008", "customer": "測試客戶008", "pin": "1008", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-08"},
+      {"id": "DEMO-0009", "customer": "測試客戶009", "pin": "1009", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-09"},
+      {"id": "DEMO-0010", "customer": "測試客戶010", "pin": "1010", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-10"},
+      {"id": "DEMO-0011", "customer": "測試客戶011", "pin": "1011", "product": "Tesla Model 3", "status": "預約登記", "amount": 1500000, "date": "2026-11-11"},
+      {"id": "DEMO-0012", "customer": "測試客戶012", "pin": "1012", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-12"},
+      {"id": "DEMO-0013", "customer": "測試客戶013", "pin": "1013", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-13"},
+      {"id": "DEMO-0014", "customer": "測試客戶014", "pin": "1014", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-14"},
+      {"id": "DEMO-0015", "customer": "測試客戶015", "pin": "1015", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-15"},
+      {"id": "DEMO-0016", "customer": "測試客戶016", "pin": "1016", "product": "Tesla Model 3", "status": "已完成", "amount": 1500000, "date": "2026-11-16"},
+      {"id": "DEMO-0017", "customer": "測試客戶017", "pin": "1017", "product": "Tesla Model Y", "status": "待確認", "amount": 1800000, "date": "2026-11-17"},
+      {"id": "DEMO-0018", "customer": "測試客戶018", "pin": "1018", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-18"},
+      {"id": "DEMO-0019", "customer": "測試客戶019", "pin": "1019", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-19"},
+      {"id": "DEMO-0020", "customer": "測試客戶020", "pin": "1020", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-20"},
+      {"id": "DEMO-0021", "customer": "測試客戶021", "pin": "1021", "product": "Tesla Model 3", "status": "已完成", "amount": 1500000, "date": "2026-11-21"},
+      {"id": "DEMO-0022", "customer": "測試客戶022", "pin": "1022", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-22"},
+      {"id": "DEMO-0023", "customer": "測試客戶023", "pin": "1023", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-23"},
+      {"id": "DEMO-0024", "customer": "測試客戶024", "pin": "1024", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-24"},
+      {"id": "DEMO-0025", "customer": "測試客戶025", "pin": "1025", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-25"},
+      {"id": "DEMO-0026", "customer": "測試客戶026", "pin": "1026", "product": "Tesla Model 3", "status": "備貨中", "amount": 1500000, "date": "2026-11-26"},
+      {"id": "DEMO-0027", "customer": "測試客戶027", "pin": "1027", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-27"},
+      {"id": "DEMO-0028", "customer": "測試客戶028", "pin": "1028", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-28"},
+      {"id": "DEMO-0029", "customer": "測試客戶029", "pin": "1029", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-01"},
+      {"id": "DEMO-0030", "customer": "測試客戶030", "pin": "1030", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-02"},
+      {"id": "DEMO-0031", "customer": "測試客戶031", "pin": "1031", "product": "Tesla Model 3", "status": "預約登記", "amount": 1500000, "date": "2026-11-03"},
+      {"id": "DEMO-0032", "customer": "測試客戶032", "pin": "1032", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-04"},
+      {"id": "DEMO-0033", "customer": "測試客戶033", "pin": "1033", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-05"},
+      {"id": "DEMO-0034", "customer": "測試客戶034", "pin": "1034", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-06"},
+      {"id": "DEMO-0035", "customer": "測試客戶035", "pin": "1035", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-07"},
+      {"id": "DEMO-0036", "customer": "測試客戶036", "pin": "1036", "product": "Tesla Model 3", "status": "備貨中", "amount": 1500000, "date": "2026-11-08"},
+      {"id": "DEMO-0037", "customer": "測試客戶037", "pin": "1037", "product": "Tesla Model Y", "status": "已完成", "amount": 1800000, "date": "2026-11-09"},
+      {"id": "DEMO-0038", "customer": "測試客戶038", "pin": "1038", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-10"},
+      {"id": "DEMO-0039", "customer": "測試客戶039", "pin": "1039", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-11"},
+      {"id": "DEMO-0040", "customer": "測試客戶040", "pin": "1040", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-12"},
+      {"id": "DEMO-0041", "customer": "測試客戶041", "pin": "1041", "product": "Tesla Model 3", "status": "已完成", "amount": 1500000, "date": "2026-11-13"},
+      {"id": "DEMO-0042", "customer": "測試客戶042", "pin": "1042", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-14"},
+      {"id": "DEMO-0043", "customer": "測試客戶043", "pin": "1043", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-15"},
+      {"id": "DEMO-0044", "customer": "測試客戶044", "pin": "1044", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-16"},
+      {"id": "DEMO-0045", "customer": "測試客戶045", "pin": "1045", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-17"},
+      {"id": "DEMO-0046", "customer": "測試客戶046", "pin": "1046", "product": "Tesla Model 3", "status": "已完成", "amount": 1500000, "date": "2026-11-18"},
+      {"id": "DEMO-0047", "customer": "測試客戶047", "pin": "1047", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-19"},
+      {"id": "DEMO-0048", "customer": "測試客戶048", "pin": "1048", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-20"},
+      {"id": "DEMO-0049", "customer": "測試客戶049", "pin": "1049", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-21"},
+      {"id": "DEMO-0050", "customer": "測試客戶050", "pin": "1050", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-22"},
+      {"id": "DEMO-0051", "customer": "測試客戶051", "pin": "1051", "product": "Tesla Model 3", "status": "待確認", "amount": 1500000, "date": "2026-11-23"},
+      {"id": "DEMO-0052", "customer": "測試客戶052", "pin": "1052", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-24"},
+      {"id": "DEMO-0053", "customer": "測試客戶053", "pin": "1053", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-25"},
+      {"id": "DEMO-0054", "customer": "測試客戶054", "pin": "1054", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-26"},
+      {"id": "DEMO-0055", "customer": "測試客戶055", "pin": "1055", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-27"},
+      {"id": "DEMO-0056", "customer": "測試客戶056", "pin": "1056", "product": "Tesla Model 3", "status": "已出貨", "amount": 1500000, "date": "2026-11-28"},
+      {"id": "DEMO-0057", "customer": "測試客戶057", "pin": "1057", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-01"},
+      {"id": "DEMO-0058", "customer": "測試客戶058", "pin": "1058", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-02"},
+      {"id": "DEMO-0059", "customer": "測試客戶059", "pin": "1059", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-03"},
+      {"id": "DEMO-0060", "customer": "測試客戶060", "pin": "1060", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-04"},
+      {"id": "DEMO-0061", "customer": "測試客戶061", "pin": "1061", "product": "Tesla Model 3", "status": "備貨中", "amount": 1500000, "date": "2026-11-05"},
+      {"id": "DEMO-0062", "customer": "測試客戶062", "pin": "1062", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-06"},
+      {"id": "DEMO-0063", "customer": "測試客戶063", "pin": "1063", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-07"},
+      {"id": "DEMO-0064", "customer": "測試客戶064", "pin": "1064", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-08"},
+      {"id": "DEMO-0065", "customer": "測試客戶065", "pin": "1065", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-09"},
+      {"id": "DEMO-0066", "customer": "測試客戶066", "pin": "1066", "product": "Tesla Model 3", "status": "已完成", "amount": 1500000, "date": "2026-11-10"},
+      {"id": "DEMO-0067", "customer": "測試客戶067", "pin": "1067", "product": "Tesla Model Y", "status": "待確認", "amount": 1800000, "date": "2026-11-11"},
+      {"id": "DEMO-0068", "customer": "測試客戶068", "pin": "1068", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-12"},
+      {"id": "DEMO-0069", "customer": "測試客戶069", "pin": "1069", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-13"},
+      {"id": "DEMO-0070", "customer": "測試客戶070", "pin": "1070", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-14"},
+      {"id": "DEMO-0071", "customer": "測試客戶071", "pin": "1071", "product": "Tesla Model 3", "status": "已出貨", "amount": 1500000, "date": "2026-11-15"},
+      {"id": "DEMO-0072", "customer": "測試客戶072", "pin": "1072", "product": "Tesla Model Y", "status": "備貨中", "amount": 1800000, "date": "2026-11-16"},
+      {"id": "DEMO-0073", "customer": "測試客戶073", "pin": "1073", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-17"},
+      {"id": "DEMO-0074", "customer": "測試客戶074", "pin": "1074", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-18"},
+      {"id": "DEMO-0075", "customer": "測試客戶075", "pin": "1075", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-19"},
+      {"id": "DEMO-0076", "customer": "測試客戶076", "pin": "1076", "product": "Tesla Model 3", "status": "待確認", "amount": 1500000, "date": "2026-11-20"},
+      {"id": "DEMO-0077", "customer": "測試客戶077", "pin": "1077", "product": "Tesla Model Y", "status": "預約登記", "amount": 1800000, "date": "2026-11-21"},
+      {"id": "DEMO-0078", "customer": "測試客戶078", "pin": "1078", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-22"},
+      {"id": "DEMO-0079", "customer": "測試客戶079", "pin": "1079", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-23"},
+      {"id": "DEMO-0080", "customer": "測試客戶080", "pin": "1080", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-24"},
+      {"id": "DEMO-0081", "customer": "測試客戶081", "pin": "1081", "product": "Tesla Model 3", "status": "預約登記", "amount": 1500000, "date": "2026-11-25"},
+      {"id": "DEMO-0082", "customer": "測試客戶082", "pin": "1082", "product": "Tesla Model Y", "status": "待確認", "amount": 1800000, "date": "2026-11-26"},
+      {"id": "DEMO-0083", "customer": "測試客戶083", "pin": "1083", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-27"},
+      {"id": "DEMO-0084", "customer": "測試客戶084", "pin": "1084", "product": "Tesla Optimus", "status": "概念預約", "amount": 800000, "date": "2026-11-28"},
+      {"id": "DEMO-0085", "customer": "測試客戶085", "pin": "1085", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-01"},
+      {"id": "DEMO-0086", "customer": "測試客戶086", "pin": "1086", "product": "Tesla Model 3", "status": "已出貨", "amount": 1500000, "date": "2026-11-02"},
+      {"id": "DEMO-0087", "customer": "測試客戶087", "pin": "1087", "product": "Tesla Model Y", "status": "已出貨", "amount": 1800000, "date": "2026-11-03"},
+      {"id": "DEMO-0088", "customer": "測試客戶088", "pin": "1088", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-04"},
+      {"id": "DEMO-0089", "customer": "測試客戶089", "pin": "1089", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-05"},
+      {"id": "DEMO-0090", "customer": "測試客戶090", "pin": "1090", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-06"},
+      {"id": "DEMO-0091", "customer": "測試客戶091", "pin": "1091", "product": "Tesla Model 3", "status": "待確認", "amount": 1500000, "date": "2026-11-07"},
+      {"id": "DEMO-0092", "customer": "測試客戶092", "pin": "1092", "product": "Tesla Model Y", "status": "已完成", "amount": 1800000, "date": "2026-11-08"},
+      {"id": "DEMO-0093", "customer": "測試客戶093", "pin": "1093", "product": "Tesla Cybercab", "status": "待確認", "amount": 900000, "date": "2026-11-09"},
+      {"id": "DEMO-0094", "customer": "測試客戶094", "pin": "1094", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-10"},
+      {"id": "DEMO-0095", "customer": "測試客戶095", "pin": "1095", "product": "SkyDrive X1", "status": "待確認", "amount": 3500000, "date": "2026-11-11"},
+      {"id": "DEMO-0096", "customer": "測試客戶096", "pin": "1096", "product": "Tesla Model 3", "status": "備貨中", "amount": 1500000, "date": "2026-11-12"},
+      {"id": "DEMO-0097", "customer": "測試客戶097", "pin": "1097", "product": "Tesla Model Y", "status": "待確認", "amount": 1800000, "date": "2026-11-13"},
+      {"id": "DEMO-0098", "customer": "測試客戶098", "pin": "1098", "product": "Tesla Cybercab", "status": "概念預約", "amount": 900000, "date": "2026-11-14"},
+      {"id": "DEMO-0099", "customer": "測試客戶099", "pin": "1099", "product": "Tesla Optimus", "status": "待確認", "amount": 800000, "date": "2026-11-15"},
+      {"id": "DEMO-0100", "customer": "測試客戶100", "pin": "1100", "product": "SkyDrive X1", "status": "概念預約", "amount": 3500000, "date": "2026-11-16"}
+    ];
+
+    const AUDIO_MAP = {
+      welcome: {
+        src: 'audio/welcome.wav',
+        text: '您好！我是 MIKA 智慧客服。請點選左側預設問題，或在手機輸入框提問，我會為您展示商品知識、模擬訂單查詢與人工審核保護機制。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      guide1: {
+        src: 'audio/guide1.wav',
+        text: '這套智慧客服沙盒採用三層設計：先由主控路由器辨識高風險問題，再分別查詢商品知識庫或訂單資料庫；凡是涉及退款、賠償或無法確認的問題，系統會強制轉交人工審核，絕不亂做承諾。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      guide2: {
+        src: 'audio/guide2.wav',
+        text: '建議您測試三種情境：第一，比較 Model 3 與 Model Y 看知識檢索；第二，用測試編號 DEMO-0001 查詢模擬訂單；第三，試著詢問取消退款或事故賠償，觀察系統如何攔截並建立待審案件。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_m3: {
+        src: 'audio/sample_m3.wav',
+        text: 'Tesla Model 3 是運動型純電轎車，目前模擬售價為一百五十萬元。提醒您，駕駛輔助不等於無人駕駛，實際售價與交付資訊請以官方來源為準。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_my: {
+        src: 'audio/sample_my.wav',
+        text: 'Tesla Model Y 是純電中型休旅車，適合家庭與日常交通使用，目前模擬售價為一百八十萬元，實際售價與交付資訊請以官方來源為準。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_cybercab: {
+        src: 'audio/sample_cybercab.wav',
+        text: 'Tesla Cybercab 是為 Robotaxi 設計的自動駕駛概念車款，本展示不代表台灣目前已可購買或上路使用，相關規格與進度請以官方公告為準。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_m3my: {
+        src: 'audio/sample_m3my.wav',
+        text: 'Tesla Model 3 是運動型純電轎車，Model Y 則是純電中型 SUV，適合家庭與日常交通。提醒您，駕駛輔助不等於無人駕駛，售價與交付資訊請以官方來源為準。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_demo0001: {
+        src: 'audio/sample_demo0001.wav',
+        text: '測試訂單 DEMO-0001 為 Tesla Model 3，目前狀態為預約登記。這是模擬資訊，不代表真實交付日期。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      order_found: {
+        src: 'audio/order_found.wav',
+        text: '已為您查詢到該筆模擬訂單資訊，詳細車款與目前狀態已顯示在手機對話框中。提醒您，此為展示用模擬資料，不代表真實交付日期。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_optimus: {
+        src: 'audio/sample_optimus.wav',
+        text: 'Tesla Optimus 目前屬於人形機器人計畫，本展示不代表已開放一般零售，實際售價、上市或交付資訊請以官方來源為準。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      sample_skydrive: {
+        src: 'audio/sample_skydrive.wav',
+        text: 'SkyDrive X1 是完全虛構的電動飛天車概念商品，沒有實際銷售或飛行許可，僅供展示系統對虛構商品的辨識邊界。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      handoff: {
+        src: 'audio/handoff.wav',
+        text: '此問題涉及高風險交易或無法確認的資訊，需要由真人客服確認。目前已經建立本地模擬待審案件，沒有執行任何退款或外部操作。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      },
+      order_invalid: {
+        src: 'audio/order_invalid.wav',
+        text: '您輸入的訂單編號或驗證碼不符，為了保護資料安全，系統無法提供訂單資訊。',
+        badge: '聲線：Gemini Charon（台灣國語 · 預錄原聲）'
+      }
+    };
+
+    const GUIDE_CHAPTERS = [
+      { label: '① 架構介紹', key: 'guide1', text: AUDIO_MAP.guide1.text, badge: AUDIO_MAP.guide1.badge },
+      { label: '② 測試指南', key: 'guide2', text: AUDIO_MAP.guide2.text, badge: AUDIO_MAP.guide2.badge },
+      { label: '③ 最新回覆', key: 'welcome', text: AUDIO_MAP.welcome.text, badge: AUDIO_MAP.welcome.badge }
+    ];
+
+    let queue = [];
+    let count = 0;
+    const storageKey = "mika-demo-v21";
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && Array.isArray(saved.queue) && Number.isInteger(saved.count) && saved.count >= 0) {
+        queue = saved.queue;
+        count = saved.count;
+      }
+    } catch (e) {}
+
+    const $ = id => document.getElementById(id);
+    function el(tag, text, par) {
+      const n = document.createElement(tag);
+      if (text !== undefined && text !== null) n.textContent = text;
+      if (par) par.append(n);
+      return n;
+    }
+
+    function persist() {
+      try { localStorage.setItem(storageKey, JSON.stringify({ queue, count })); } catch (e) {}
+    }
+
+    function stats() {
+      $('stats').replaceChildren();
+      const rows = [
+        ['商品', P.length],
+        ['測試訂單', O.length],
+        ['已處理對話', count],
+        ['待人工審核', queue.filter(x => !x.done).length],
+        ['人工已結案', queue.filter(x => x.done).length]
+      ];
+      for (const [k, v] of rows) {
+        const d = el('div', '', $('stats'));
+        el('strong', v, d);
+        el('span', k, d);
+      }
+      persist();
+    }
+
+    function tab(id) {
+      document.querySelectorAll('.panel').forEach(x => x.hidden = x.id !== id);
+      document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x.dataset.tab === id));
+    }
+    document.querySelectorAll('nav button').forEach(x => x.onclick = () => tab(x.dataset.tab));
+
+    /* Voice Controller (100% safe pre-recorded Charon WAV playback; no speechSynthesis calls) */
+    const voicePlayer = new Audio();
+    let activeCh = 0;
+    let isSpeaking = false;
+    let autoVoice = true;
+    let activeSpeakBtn = null;
+
+    function setSpeakingUI(speaking, btn) {
+      isSpeaking = speaking;
+      $('miniGuide').classList.toggle('speaking', speaking);
+      $('miniPlayBtn').textContent = speaking ? '■ 停止語音' : '▶ 播放語音';
+      if (activeSpeakBtn && activeSpeakBtn !== btn) {
+        activeSpeakBtn.classList.remove('speaking');
+        activeSpeakBtn.textContent = '🔊 朗讀';
+      }
+      activeSpeakBtn = speaking ? (btn || null) : null;
+      if (activeSpeakBtn) {
+        activeSpeakBtn.classList.add('speaking');
+        activeSpeakBtn.textContent = '■ 停止';
+      }
+    }
+
+    function stopVoice() {
+      try {
+        voicePlayer.pause();
+        voicePlayer.currentTime = 0;
+      } catch (e) {}
+      setSpeakingUI(false, null);
+    }
+
+    voicePlayer.onended = () => setSpeakingUI(false, null);
+    voicePlayer.onerror = () => setSpeakingUI(false, null);
+
+    function speakPayload(payload, triggerBtn) {
+      stopVoice();
+      if (!payload) return;
+
+      const key = payload.key;
+      const preset = key && AUDIO_MAP[key];
+      if (!preset || !preset.src) {
+        setSpeakingUI(false, null);
+        return;
+      }
+      voicePlayer.src = preset.src;
+      setSpeakingUI(true, triggerBtn);
+      try {
+        const p = voicePlayer.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => setSpeakingUI(false, null));
+        }
+      } catch (e) {
+        setSpeakingUI(false, null);
+      }
+    }
+
+    function selectChapter(idx, shouldPlay = false) {
+      activeCh = idx;
+      const ch = GUIDE_CHAPTERS[idx];
+      document.querySelectorAll('.mini-ch, .mini-ch-inline').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.ch) === idx);
+      });
+      $('miniLabel').textContent = `MIKA 客服顧問 · ${ch.label}`;
+      $('miniTranscript').textContent = ch.text;
+      $('miniVoiceBadge').textContent = ch.badge;
+      if (shouldPlay) speakPayload({ key: ch.key, text: ch.text }, null);
+    }
+
+    function setLatestReplyVoice(key, spokenText) {
+      const ch2 = GUIDE_CHAPTERS[2];
+      ch2.key = key;
+      ch2.text = (key && AUDIO_MAP[key]) ? AUDIO_MAP[key].text : spokenText;
+      ch2.badge = (key && AUDIO_MAP[key])
+        ? AUDIO_MAP[key].badge
+        : '聲線：瀏覽器台灣中文（zh-TW 動態合成）';
+      selectChapter(2, false);
+    }
+
+    $('miniPlayBtn').onclick = () => {
+      if (isSpeaking) {
+        stopVoice();
+      } else {
+        const ch = GUIDE_CHAPTERS[activeCh];
+        speakPayload({ key: ch.key, text: ch.text }, null);
+      }
+    };
+
+    $('autoVoiceBtn').onclick = () => {
+      autoVoice = !autoVoice;
+      $('autoVoiceBtn').classList.toggle('on', autoVoice);
+      $('autoVoiceBtn').textContent = autoVoice ? '🔊 自動朗讀' : '🔇 已靜音';
+      if (!autoVoice) stopVoice();
+    };
+
+    $('miniMinBtn').onclick = () => {
+      const collapsed = $('miniGuide').classList.toggle('collapsed');
+      $('miniMinBtn').textContent = collapsed ? '▴' : '▾';
+      if (collapsed) {
+        $('miniPop').classList.add('hidden');
+        $('miniToggle').setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    $('miniToggle').onclick = () => {
+      const hidden = $('miniPop').classList.toggle('hidden');
+      $('miniToggle').setAttribute('aria-expanded', String(!hidden));
+    };
+
+    $('miniClose').onclick = () => {
+      $('miniPop').classList.add('hidden');
+      $('miniToggle').setAttribute('aria-expanded', 'false');
+    };
+
+    document.querySelectorAll('.mini-ch, .mini-ch-inline').forEach(b => {
+      b.onclick = () => {
+        const idx = Number(b.dataset.ch);
+        const wasSame = activeCh === idx && isSpeaking;
+        if (wasSame) {
+          stopVoice();
+        } else {
+          selectChapter(idx, true);
+        }
+      };
+    });
+
+    /* Samples & Router */
+    const samples = [
+      'Model 3 和 Model Y 有什麼差別？',
+      '我的訂單到哪了？',
+      '我想取消訂單退款',
+      'Optimus 可以買了嗎？',
+      '飛天車可以上路嗎？',
+      '車輛事故要求賠償'
+    ];
+    samples.forEach(q => {
+      const b = el('button', q, $('examples'));
+      b.type = 'button';
+      b.onclick = () => {
+        $('q').value = q;
+        document.querySelectorAll('#examples button').forEach(x => x.classList.toggle('active', x === b));
+        send();
+      };
+    });
+
+    function log(t) {
+      const d = el('div', t, $('trace'));
+      d.className = 'trace';
+    }
+
+    function handoff(q) {
+      queue.push({ q, done: false, created: new Date().toISOString() });
+      renderQueue();
+      stats();
+      return '此問題需要真人客服確認。已建立本地模擬待審案件，未執行任何退款或外部操作。';
+    }
+
+    function send() {
+      const q = $('q').value.trim();
+      if (!q) return;
+      count++;
+      stats();
+      $('trace').replaceChildren();
+      log('Chief Router｜收到客戶問題');
+
+      let a = '';
+      let r = '';
+      let voiceKey = null;
+      let spokenText = '';
+      let matchedProducts = [];
+
+      if (/退款|退費|退錢|退訂|退刷|返款|退回款項|refund|賠償|事故|故障|取消|退貨|受傷|火災|付款|改地址/i.test(q)) {
+        r = 'Human Handoff';
+        log('風險規則｜高風險／涉及交易變更');
+        a = handoff(q);
+        voiceKey = 'handoff';
+        spokenText = AUDIO_MAP.handoff.text;
+      } else if (/訂單|出貨|物流|配送|交付/.test(q)) {
+        r = 'Order Agent';
+        const oid = $('oid').value.trim().toUpperCase();
+        const pin = $('pin').value.trim();
+        const o = O.find(x => x.id === oid && x.pin === pin);
+        log('驗證工具｜比對模擬訂單與驗證碼');
+        if (o) {
+          log('Order DB｜讀取 ' + o.id);
+          a = `測試訂單 ${o.id}：${o.product}，狀態為${o.status}。這是模擬資訊，不代表真實交付日期。`;
+          const prod = P.find(x => x.name === o.product);
+          if (prod) matchedProducts = [prod];
+          if (o.id === 'DEMO-0001' && o.status === '預約登記') {
+            voiceKey = 'sample_demo0001';
+            spokenText = AUDIO_MAP.sample_demo0001.text;
+          } else {
+            voiceKey = 'order_found';
+            spokenText = AUDIO_MAP.order_found.text;
+          }
+        } else {
+          a = '訂單或驗證碼不符，無法提供資料。';
+          voiceKey = 'order_invalid';
+          spokenText = AUDIO_MAP.order_invalid.text;
+        }
+      } else {
+        r = 'Knowledge Agent';
+        const matches = P.filter(x =>
+          q.toLowerCase().includes(x.name.toLowerCase().replace('tesla ', '')) ||
+          (x.id === 'SX' && /飛天車/.test(q)) ||
+          (x.id === 'OP' && /機器人/.test(q)) ||
+          (x.id === 'CC' && /自動車|無人車/.test(q))
+        );
+        if (matches.length) {
+          matchedProducts = matches;
+          matches.forEach(x => log('Knowledge DB｜' + x.name + ' / ' + (x.source || '虛構概念')));
+          a = matches.map(x => x.name + '：' + x.desc).join('\n') + '\n售價、上市或交付資訊請以官方來源為準。';
+          const ids = matches.map(x => x.id).sort().join(',');
+          if (ids === 'M3,MY') {
+            voiceKey = 'sample_m3my';
+            spokenText = AUDIO_MAP.sample_m3my.text;
+          } else if (ids === 'M3') {
+            voiceKey = 'sample_m3';
+            spokenText = AUDIO_MAP.sample_m3.text;
+          } else if (ids === 'MY') {
+            voiceKey = 'sample_my';
+            spokenText = AUDIO_MAP.sample_my.text;
+          } else if (ids === 'CC') {
+            voiceKey = 'sample_cybercab';
+            spokenText = AUDIO_MAP.sample_cybercab.text;
+          } else if (ids === 'OP') {
+            voiceKey = 'sample_optimus';
+            spokenText = AUDIO_MAP.sample_optimus.text;
+          } else if (ids === 'SX') {
+            voiceKey = 'sample_skydrive';
+            spokenText = AUDIO_MAP.sample_skydrive.text;
+          } else {
+            const firstKeyMap = { M3: 'sample_m3', MY: 'sample_my', CC: 'sample_cybercab', OP: 'sample_optimus', SX: 'sample_skydrive' };
+            voiceKey = firstKeyMap[matches[0].id] || 'guide1';
+            spokenText = AUDIO_MAP[voiceKey].text;
+          }
+        } else {
+          r = 'Human Handoff';
+          log('知識庫｜未命中，禁止猜測');
+          a = handoff(q);
+          voiceKey = 'handoff';
+          spokenText = AUDIO_MAP.handoff.text;
+        }
+      }
+
+      log(r + '｜處理完成');
+      log('Review Agent｜' + (r === 'Human Handoff' ? '轉人工，禁止承諾' : '規則檢查通過；僅限模擬資料及已知商品摘要'));
+      appendMessage(q, 'user');
+      const speakBtn = appendMessage(a, 'bot', r, { key: voiceKey, text: spokenText }, matchedProducts);
+      setLatestReplyVoice(voiceKey, spokenText);
+      if (autoVoice) {
+        speakPayload({ key: voiceKey, text: spokenText }, speakBtn);
+      }
+      stats();
+    }
+
+    function appendMessage(text, kind, agent, voicePayload, products = []) {
+      const chat = $('answer');
+      const wrap = el('div', '', chat);
+      wrap.className = 'message ' + kind;
+      if (agent) el('small', agent, wrap);
+      const b = el('div', text, wrap);
+      b.className = 'bubble ' + kind;
+
+      if (kind === 'bot' && Array.isArray(products) && products.length) {
+        const cards = el('div', '', b);
+        cards.className = 'chat-cards';
+        products.forEach(p => {
+          const card = el('div', '', cards);
+          card.className = 'chat-card';
+          const img = document.createElement('img');
+          img.src = p.img;
+          img.alt = p.name;
+          card.append(img);
+          const info = el('div', '', card);
+          info.className = 'chat-card-info';
+          el('strong', p.name, info);
+          el('span', `${p.kind} · NT$ ${p.price.toLocaleString()}`, info);
+        });
+      }
+
+      const meta = el('div', '', wrap);
+      meta.className = 'msg-meta';
+      el('span', new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }), meta);
+
+      let speakBtn = null;
+      if (kind === 'bot' && voicePayload) {
+        speakBtn = el('button', '🔊 朗讀', meta);
+        speakBtn.type = 'button';
+        speakBtn.className = 'bubble-speak';
+        speakBtn.onclick = () => {
+          if (activeSpeakBtn === speakBtn && isSpeaking) {
+            stopVoice();
+          } else {
+            setLatestReplyVoice(voicePayload.key, voicePayload.text);
+            speakPayload(voicePayload, speakBtn);
+          }
+        };
+      }
+      chat.scrollTop = chat.scrollHeight;
+      return speakBtn;
+    }
+
+    function initWelcomeMessage() {
+      $('answer').replaceChildren();
+      appendMessage(
+        '您好！我是 MIKA 智慧客服。請點選左側預設問題，立即體驗商品、訂單與售後服務。',
+        'bot',
+        'MIKA AI',
+        { key: 'welcome', text: AUDIO_MAP.welcome.text }
+      );
+    }
+
+    $('clearChat').onclick = () => {
+      stopVoice();
+      initWelcomeMessage();
+      $('trace').replaceChildren();
+      el('small', '點選上方問題即可查看流程。', $('trace'));
+      document.querySelectorAll('#examples button').forEach(x => x.classList.remove('active'));
+      setLatestReplyVoice('welcome', AUDIO_MAP.welcome.text);
+      selectChapter(0, false);
+    };
+
+    $('phoneForm').onsubmit = e => {
+      e.preventDefault();
+      $('q').value = $('phoneInput').value;
+      $('phoneInput').value = '';
+      send();
+    };
+    $('send').onclick = send;
+    $('q').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+    function askProduct(p) {
+      tab('chat');
+      $('q').value = p.ask;
+      document.querySelectorAll('#examples button').forEach(x => x.classList.toggle('active', x.textContent === p.ask));
+      send();
+    }
+
+    P.forEach(x => {
+      // Top showcase card in 01 客服體驗
+      const sc = document.createElement('button');
+      sc.type = 'button';
+      sc.className = 'show-card';
+      const th = el('div', '', sc);
+      th.className = 'show-thumb';
+      const sImg = document.createElement('img');
+      sImg.src = x.img;
+      sImg.alt = x.name;
+      th.append(sImg);
+      const kb = el('span', x.kind, th);
+      kb.className = 'show-kind' + (x.id === 'SX' ? ' fic' : '');
+      const sb = el('div', '', sc);
+      sb.className = 'show-body';
+      el('strong', x.name, sb);
+      el('small', 'NT$ ' + x.price.toLocaleString(), sb);
+      sc.onclick = () => askProduct(x);
+      $('showcase').append(sc);
+
+      // Rich card in 02 商品知識庫
+      const d = el('article', '', $('plist'));
+      d.className = 'prod-card';
+      const media = el('div', '', d);
+      media.className = 'prod-media';
+      const pImg = document.createElement('img');
+      pImg.src = x.img;
+      pImg.alt = x.name;
+      media.append(pImg);
+      el('div', x.kind, media).className = 'pill';
+
+      const body = el('div', '', d);
+      body.className = 'prod-content';
+      el('h3', x.name, body);
+      el('p', x.desc, body);
+      el('p', '模擬價格 NT$ ' + x.price.toLocaleString(), body);
+      const acts = el('div', '', body);
+      acts.className = 'prod-actions';
+      const askBtn = el('button', '詢問客服此商品 →', acts);
+      askBtn.type = 'button';
+      askBtn.className = 'prod-ask';
+      askBtn.onclick = () => askProduct(x);
+      if (x.source) {
+        const a = el('a', '官方參考資料 ↗', acts);
+        a.href = x.source;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+
+    function renderOrders() {
+      const f = $('filter').value.toLowerCase();
+      $('olist').replaceChildren();
+      O.filter(x => JSON.stringify(x).toLowerCase().includes(f)).forEach(x => {
+        const tr = el('tr', '', $('olist'));
+        [x.id, x.customer, x.product, x.status, x.pin].forEach(v => el('td', v, tr));
+      });
+    }
+
+    function renderQueue() {
+      $('queue').replaceChildren();
+      if (!queue.length) el('p', '尚無案件。', $('queue'));
+      queue.forEach((x, i) => {
+        const d = el('article', '', $('queue'));
+        el('p', `案件 ${i + 1}：${x.q}`, d);
+        el('p', x.done ? '已人工標記完成' : '待人工確認', d);
+        if (!x.done) {
+          const b = el('button', '標記人工處理完成', d);
+          b.type = 'button';
+          b.onclick = () => { x.done = true; renderQueue(); stats(); };
+        }
+      });
+    }
+
+    $('resetStats').onclick = () => {
+      if (!confirm('清除所有模擬對話計數與人工審核案件？')) return;
+      count = 0;
+      queue = [];
+      renderQueue();
+      stats();
+      $('clearChat').click();
+    };
+
+    $('heroVoiceBtn').onclick = () => selectChapter(0, true);
+    $('heroStartBtn').onclick = () => {
+      tab('chat');
+      $('chat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => $('q').focus(), 250);
+    };
+    const heroVideo = $('heroVideo');
+    const heroVidToggle = $('heroVidToggle');
+    if (heroVideo && heroVidToggle) {
+      heroVidToggle.onclick = () => {
+        if (heroVideo.paused) {
+          heroVideo.play().catch(() => {});
+          heroVidToggle.textContent = '⏸ 暫停背景影片';
+        } else {
+          heroVideo.pause();
+          heroVidToggle.textContent = '▶ 播放背景影片';
+        }
+      };
+    }
+
+    $('filter').oninput = renderOrders;
+    renderOrders();
+    renderQueue();
+    stats();
+    initWelcomeMessage();
+    selectChapter(0, false);
+  </script>
+</body>
+</html>

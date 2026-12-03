@@ -1,0 +1,106 @@
+{
+  "welcome": {
+    "file": "audio/welcome.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 620720,
+    "text": "您好！我是 MIKA 智慧客服。請點選左側預設問題，或在手機輸入框提問，我會為您展示商品知識、模擬訂單查詢與人工審核保護機制。"
+  },
+  "guide1": {
+    "file": "audio/guide1.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 981680,
+    "text": "這套智慧客服沙盒採用三層設計：先由主控路由器辨識高風險問題，再分別查詢商品知識庫或訂單資料庫；凡是涉及退款、賠償或無法確認的問題，系統會強制轉交人工審核，絕不亂做承諾。"
+  },
+  "guide2": {
+    "file": "audio/guide2.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 946160,
+    "text": "建議您測試三種情境：第一，比較 Model 3 與 Model Y 看知識檢索；第二，用測試編號 DEMO-0001 查詢模擬訂單；第三，試著詢問取消退款或事故賠償，觀察系統如何攔截並建立待審案件。"
+  },
+  "sample_m3my": {
+    "file": "audio/sample_m3my.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 794960,
+    "text": "Tesla Model 3 是運動型純電轎車，Model Y 則是純電中型 SUV，適合家庭與日常交通。提醒您，駕駛輔助不等於無人駕駛，售價與交付資訊請以官方來源為準。"
+  },
+  "sample_demo0001": {
+    "file": "audio/sample_demo0001.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "size": 578480,
+    "text": "測試訂單 DEMO-0001 為 Tesla Model 3，目前狀態為預約登記。這是模擬資訊，不代表真實交付日期。"
+  },
+  "sample_optimus": {
+    "file": "audio/sample_optimus.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 572720,
+    "text": "Tesla Optimus 目前屬於人形機器人計畫，本展示不代表已開放一般零售，實際售價、上市或交付資訊請以官方來源為準。"
+  },
+  "sample_skydrive": {
+    "file": "audio/sample_skydrive.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 516080,
+    "text": "SkyDrive X1 是完全虛構的電動飛天車概念商品，沒有實際銷售或飛行許可，僅供展示系統對虛構商品的辨識邊界。"
+  },
+  "handoff": {
+    "file": "audio/handoff.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 646640,
+    "text": "此問題涉及高風險交易或無法確認的資訊，需要由真人客服確認。目前已經建立本地模擬待審案件，沒有執行任何退款或外部操作。"
+  },
+  "order_invalid": {
+    "file": "audio/order_invalid.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "size": 373520,
+    "text": "您輸入的訂單編號或驗證碼不符，為了保護資料安全，系統無法提供訂單資訊。"
+  },
+  "sample_m3": {
+    "file": "audio/sample_m3.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 703760,
+    "text": "Tesla Model 3 是運動型純電轎車，目前模擬售價為一百五十萬元。提醒您，駕駛輔助不等於無人駕駛，實際售價與交付資訊請以官方來源為準。"
+  },
+  "sample_my": {
+    "file": "audio/sample_my.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 604400,
+    "text": "Tesla Model Y 是純電中型休旅車，適合家庭與日常交通使用，目前模擬售價為一百八十萬元，實際售價與交付資訊請以官方來源為準。"
+  },
+  "sample_cybercab": {
+    "file": "audio/sample_cybercab.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 606800,
+    "text": "Tesla Cybercab 是為 Robotaxi 設計的自動駕駛概念車款，本展示不代表台灣目前已可購買或上路使用，相關規格與進度請以官方公告為準。"
+  },
+  "order_found": {
+    "file": "audio/order_found.wav",
+    "provider": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "size": 581360,
+    "text": "已為您查詢到該筆模擬訂單資訊，詳細車款與目前狀態已顯示在手機對話框中。提醒您，此為展示用模擬資料，不代表真實交付日期。"
+  }
+}
